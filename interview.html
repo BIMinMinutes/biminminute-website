@@ -743,6 +743,9 @@ function showNotice(level) {
 
 function startChallenge(level) {
   const subject = document.getElementById("selectedSubject").textContent;
+  if (!prepareInterviewChallenge(subject, level)) {
+  return;
+}
 
   document.getElementById("challengeSubject").textContent = subject;
   document.getElementById("challengeDifficulty").textContent = level;
@@ -818,6 +821,130 @@ async function loadInterviewQuestionBank() {
 }
 
 loadInterviewQuestionBank();
+
+  
+let currentChallengeQuestions = [];
+let currentQuestionIndex = 0;
+let selectedAnswer = null;
+
+function shuffleInterviewQuestions(questions) {
+  const shuffled = [...questions];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  return shuffled;
+}
+
+function prepareInterviewChallenge(subject, level) {
+  const filteredQuestions = interviewQuestionBank.filter(question =>
+    question.subject === subject &&
+    question.difficulty === level
+  );
+
+  if (filteredQuestions.length < 20) {
+    alert("Not enough questions available for this challenge.");
+    return false;
+  }
+
+  currentChallengeQuestions =
+    shuffleInterviewQuestions(filteredQuestions).slice(0, 20);
+
+  currentQuestionIndex = 0;
+  selectedAnswer = null;
+
+  displayInterviewQuestion();
+
+  return true;
+}
+
+function displayInterviewQuestion() {
+  const question = currentChallengeQuestions[currentQuestionIndex];
+
+  selectedAnswer = null;
+
+  document.getElementById("questionNumber").textContent =
+    String(currentQuestionIndex + 1).padStart(2, "0");
+
+  document.getElementById("questionText").textContent =
+    question.question;
+
+  document.getElementById("questionProgress").textContent =
+    "Question " + (currentQuestionIndex + 1) + " of 20";
+
+  const percent = ((currentQuestionIndex + 1) / 20) * 100;
+
+  document.getElementById("progressPercent").textContent =
+    percent + "%";
+
+  document.getElementById("progressFill").style.width =
+    percent + "%";
+
+  const optionsContainer =
+    document.getElementById("answerOptions");
+
+  optionsContainer.innerHTML = "";
+
+  question.options.forEach(option => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "answer-option";
+    button.textContent = option.key + ". " + option.text;
+    button.dataset.key = option.key;
+
+    button.addEventListener("click", function() {
+      selectedAnswer = option.key;
+
+      document.querySelectorAll(".answer-option").forEach(item => {
+        item.classList.remove("selected");
+      });
+
+      button.classList.add("selected");
+    });
+
+    optionsContainer.appendChild(button);
+  });
+
+  document.getElementById("answerFeedback").hidden = true;
+  document.getElementById("submitAnswerBtn").hidden = false;
+  document.getElementById("nextQuestionBtn").hidden = true;
+}
+function submitInterviewAnswer() {
+  if (selectedAnswer === null) {
+    alert("Please select an answer first.");
+    return;
+  }
+
+  const question = currentChallengeQuestions[currentQuestionIndex];
+  const isCorrect = selectedAnswer === question.correct_answer;
+
+  document.querySelectorAll(".answer-option").forEach(button => {
+    button.disabled = true;
+
+    if (button.dataset.key === question.correct_answer) {
+      button.classList.add("correct");
+    } else if (button.dataset.key === selectedAnswer && !isCorrect) {
+      button.classList.add("incorrect");
+    }
+  });
+
+  document.getElementById("feedbackTitle").textContent =
+    isCorrect ? "Correct!" : "Incorrect";
+
+  document.getElementById("explanationText").textContent =
+    question.explanation;
+
+  document.getElementById("answerFeedback").hidden = false;
+  document.getElementById("submitAnswerBtn").hidden = true;
+  document.getElementById("nextQuestionBtn").hidden = false;
+}
+  document.getElementById("submitAnswerBtn").addEventListener(
+  "click",
+  submitInterviewAnswer
+);
 </script>
 
 </body>
