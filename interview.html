@@ -785,6 +785,38 @@ function showSpecial(topic) {
     block:"nearest"
   });
 }
+  let interviewQuestionBank = [];
+
+async function loadInterviewQuestionBank() {
+  try {
+    const response = await fetch(
+      "BIM_Interview_Question_Bank_v1.3_Batch2_Approved.json"
+    );
+
+    if (!response.ok) {
+      throw new Error("Question bank file could not be loaded.");
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data.questions)) {
+      throw new Error("Invalid question bank structure.");
+    }
+
+    interviewQuestionBank = data.questions;
+
+    console.log(
+      "Interview question bank loaded:",
+      interviewQuestionBank.length
+    );
+
+  } catch (error) {
+    console.error("Question bank loading error:", error);
+    alert("Unable to load the interview question bank. Please try again.");
+  }
+}
+
+loadInterviewQuestionBank();
 </script>
 
 </body>
