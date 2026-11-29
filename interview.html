@@ -1214,6 +1214,31 @@ if (isCorrect) interviewScore++;
     showInterviewResults();
   }
 }
+  function showInterviewResults() {
+  const percentage = Math.round((interviewScore / 20) * 100);
+  const incorrect = 20 - interviewScore;
+
+  document.getElementById("resultParticipantName").textContent =
+    participantFullName;
+
+  document.getElementById("resultChallengeDetails").textContent =
+    document.getElementById("challengeSubject").textContent +
+    " · " +
+    document.getElementById("challengeDifficulty").textContent;
+
+  document.getElementById("finalScore").textContent = interviewScore;
+  document.getElementById("finalPercentage").textContent = percentage;
+  document.getElementById("correctAnswers").textContent = interviewScore;
+  document.getElementById("incorrectAnswers").textContent = incorrect;
+
+  document.getElementById("challengeScreen").hidden = true;
+  document.getElementById("resultsScreen").hidden = false;
+
+  document.getElementById("resultsScreen").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
   document.getElementById("submitAnswerBtn").addEventListener(
   "click",
   submitInterviewAnswer
