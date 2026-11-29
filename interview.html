@@ -1211,11 +1211,7 @@ if (isCorrect) interviewScore++;
     currentQuestionIndex++;
     displayInterviewQuestion();
   } else {
-    alert(
-      "Challenge completed! Your score: " +
-      interviewScore + " / 20"
-    );
-    exitChallenge();
+    showInterviewResults();
   }
 }
   document.getElementById("submitAnswerBtn").addEventListener(
