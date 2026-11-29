@@ -826,6 +826,7 @@ loadInterviewQuestionBank();
 let currentChallengeQuestions = [];
 let currentQuestionIndex = 0;
 let selectedAnswer = null;
+let interviewScore = 0;
 
 function shuffleInterviewQuestions(questions) {
   const shuffled = [...questions];
@@ -854,6 +855,7 @@ function prepareInterviewChallenge(subject, level) {
 
   currentQuestionIndex = 0;
   selectedAnswer = null;
+  interviewScore = 0;
 
   displayInterviewQuestion();
 
@@ -920,7 +922,8 @@ function submitInterviewAnswer() {
 
   const question = currentChallengeQuestions[currentQuestionIndex];
   const isCorrect = selectedAnswer === question.correct_answer;
-
+if (isCorrect) interviewScore++;
+  
   document.querySelectorAll(".answer-option").forEach(button => {
     button.disabled = true;
 
@@ -941,9 +944,25 @@ function submitInterviewAnswer() {
   document.getElementById("submitAnswerBtn").hidden = true;
   document.getElementById("nextQuestionBtn").hidden = false;
 }
+  function nextInterviewQuestion() {
+  if (currentQuestionIndex < currentChallengeQuestions.length - 1) {
+    currentQuestionIndex++;
+    displayInterviewQuestion();
+  } else {
+    alert(
+      "Challenge completed! Your score: " +
+      interviewScore + " / 20"
+    );
+    exitChallenge();
+  }
+}
   document.getElementById("submitAnswerBtn").addEventListener(
   "click",
   submitInterviewAnswer
+);
+  document.getElementById("nextQuestionBtn").addEventListener(
+  "click",
+  nextInterviewQuestion
 );
 </script>
 
