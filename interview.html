@@ -1086,6 +1086,7 @@ let currentChallengeQuestions = [];
 let currentQuestionIndex = 0;
 let selectedAnswer = null;
 let interviewScore = 0;
+  let interviewAnswerRecords = [];
 
 function shuffleInterviewQuestions(questions) {
   const shuffled = [...questions];
@@ -1115,6 +1116,7 @@ function prepareInterviewChallenge(subject, level) {
   currentQuestionIndex = 0;
   selectedAnswer = null;
   interviewScore = 0;
+  interviewAnswerRecords = [];
 
   displayInterviewQuestion();
 
@@ -1185,6 +1187,11 @@ function submitInterviewAnswer() {
   const question = currentChallengeQuestions[currentQuestionIndex];
   const isCorrect = selectedAnswer === question.correct_answer;
 if (isCorrect) interviewScore++;
+  interviewAnswerRecords.push({
+  question: question,
+  selectedAnswer: selectedAnswer,
+  isCorrect: isCorrect
+});
   
   document.querySelectorAll(".answer-option").forEach(button => {
     button.disabled = true;
@@ -1238,6 +1245,59 @@ if (isCorrect) interviewScore++;
     behavior: "smooth",
     block: "start"
   });
+    function reviewInterviewAnswers() {
+  const reviewList = document.getElementById("answerReviewList");
+
+  reviewList.innerHTML = "";
+
+  interviewAnswerRecords.forEach((record, index) => {
+    const question = record.question;
+
+    const correctOption = question.options.find(
+      option => option.key === question.correct_answer
+    );
+
+    const selectedOption = question.options.find(
+      option => option.key === record.selectedAnswer
+    );
+
+    const reviewCard = document.createElement("div");
+    reviewCard.className = "review-card";
+
+    const heading = document.createElement("h4");
+    heading.textContent = "Question " + (index + 1);
+
+    const questionText = document.createElement("p");
+    questionText.textContent = question.question;
+
+    const selectedText = document.createElement("p");
+    selectedText.textContent =
+      "Your answer: " +
+      (selectedOption ? selectedOption.key + ". " + selectedOption.text : "Not recorded");
+
+    const correctText = document.createElement("p");
+    correctText.textContent =
+      "Correct answer: " +
+      correctOption.key + ". " + correctOption.text;
+
+    const explanation = document.createElement("p");
+    explanation.textContent = question.explanation;
+
+    reviewCard.appendChild(heading);
+    reviewCard.appendChild(questionText);
+    reviewCard.appendChild(selectedText);
+    reviewCard.appendChild(correctText);
+    reviewCard.appendChild(explanation);
+
+    reviewList.appendChild(reviewCard);
+  });
+
+  document.getElementById("answerReviewSection").hidden = false;
+
+  document.getElementById("answerReviewSection").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
   document.getElementById("submitAnswerBtn").addEventListener(
   "click",
@@ -1250,6 +1310,10 @@ if (isCorrect) interviewScore++;
   document.getElementById("startNamedChallengeBtn").addEventListener(
   "click",
   beginNamedChallenge
+);
+    document.getElementById("reviewAnswersBtn").addEventListener(
+  "click",
+  reviewInterviewAnswers
 );
 </script>
 
