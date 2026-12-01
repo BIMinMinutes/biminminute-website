@@ -1176,8 +1176,14 @@ shuffledOptions.forEach((option, index) => {
   });
 
   document.getElementById("answerFeedback").hidden = true;
-  document.getElementById("submitAnswerBtn").hidden = false;
-  document.getElementById("nextQuestionBtn").hidden = true;
+document.getElementById("submitAnswerBtn").hidden = false;
+
+const nextButton = document.getElementById("nextQuestionBtn");
+nextButton.hidden = true;
+nextButton.textContent =
+  currentQuestionIndex === currentChallengeQuestions.length - 1
+    ? "View Results →"
+    : "Next Question →";
 }
 function submitInterviewAnswer() {
   if (selectedAnswer === null) {
