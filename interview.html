@@ -1301,9 +1301,53 @@ if (isCorrect) interviewScore++;
     block: "start"
   });
 }
+  function retakeInterviewChallenge() {
+  const subject = document.getElementById("challengeSubject").textContent;
+  const level = document.getElementById("challengeDifficulty").textContent;
+
+  if (!prepareInterviewChallenge(subject, level)) {
+    return;
+  }
+
+  document.getElementById("resultsScreen").hidden = true;
+  document.getElementById("answerReviewSection").hidden = true;
+  document.getElementById("challengeScreen").hidden = false;
+
+  document.getElementById("challengeScreen").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function backToInterviewPreparation() {
+  document.getElementById("resultsScreen").hidden = true;
+  document.getElementById("answerReviewSection").hidden = true;
+  document.getElementById("challengeScreen").hidden = true;
+  document.getElementById("nameEntryScreen").hidden = true;
+
+  document.querySelector("header").hidden = false;
+  document.querySelector("main").hidden = false;
+  document.querySelector("footer").hidden = false;
+
+  document.getElementById("levelPanel").classList.add("active");
+
+  document.getElementById("levelPanel").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
   document.getElementById("submitAnswerBtn").addEventListener(
   "click",
   submitInterviewAnswer
+);
+  document.getElementById("retakeChallengeBtn").addEventListener(
+  "click",
+  retakeInterviewChallenge
+);
+
+document.getElementById("backToInterviewBtn").addEventListener(
+  "click",
+  backToInterviewPreparation
 );
   document.getElementById("nextQuestionBtn").addEventListener(
   "click",
