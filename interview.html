@@ -617,6 +617,16 @@ footer {
   padding: 24px;
   margin-bottom: 20px;
 }
+  .result-brand {
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
 
 .result-score h1 {
   color: var(--teal);
@@ -931,8 +941,10 @@ footer {
         <h3 id="timeTaken">00:00</h3>
         <p>Time Taken</p>
       </div>
+      <p class="result-brand">BIM in Minutes · Learn. Explore. Evolve.</p>
     </div>
 
+    <div class="result-actions">
     <button type="button" id="reviewAnswersBtn">
       Review Answers
     </button>
@@ -944,7 +956,8 @@ footer {
     <button type="button" id="backToInterviewBtn">
       Back to Interview Preparation
     </button>
-
+</div>
+      
     <div id="answerReviewSection" hidden>
       <h3>Answer Review</h3>
       <div id="answerReviewList"></div>
