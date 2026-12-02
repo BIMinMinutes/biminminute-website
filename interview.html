@@ -1082,7 +1082,7 @@ async function loadInterviewQuestionBank() {
     }
 
     interviewQuestionBank = data.questions;
-    alert("Question bank loaded: " + interviewQuestionBank.length + " questions.");
+    
 
     console.log(
       "Interview question bank loaded:",
@@ -1091,7 +1091,7 @@ async function loadInterviewQuestionBank() {
 
   } catch (error) {
     console.error("Question bank loading error:", error);
-    alert("Unable to load the interview question bank. Please try again.");
+    
   }
 }
 
