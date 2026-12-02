@@ -976,6 +976,7 @@ function showNotice(level) {
 
 let pendingChallengeLevel = "";
 let participantFullName = "";
+  let challengeStartTime = null;
 
 function startChallenge(level) {
   pendingChallengeLevel = level;
@@ -1008,6 +1009,7 @@ function beginNamedChallenge() {
   if (!prepareInterviewChallenge(subject, pendingChallengeLevel)) {
     return;
   }
+  challengeStartTime = Date.now();
 
   participantFullName = name;
 
@@ -1244,6 +1246,16 @@ if (isCorrect) interviewScore++;
   document.getElementById("finalPercentage").textContent = percentage;
   document.getElementById("correctAnswers").textContent = interviewScore;
   document.getElementById("incorrectAnswers").textContent = incorrect;
+    const elapsedSeconds = Math.floor(
+  (Date.now() - challengeStartTime) / 1000
+);
+
+const minutes = Math.floor(elapsedSeconds / 60);
+const seconds = elapsedSeconds % 60;
+
+document.getElementById("timeTaken").textContent =
+  String(minutes).padStart(2, "0") + ":" +
+  String(seconds).padStart(2, "0");
 
   document.getElementById("challengeScreen").hidden = true;
   document.getElementById("resultsScreen").hidden = false;
@@ -1314,7 +1326,8 @@ if (isCorrect) interviewScore++;
   if (!prepareInterviewChallenge(subject, level)) {
     return;
   }
-
+challengeStartTime = Date.now();
+    
   document.getElementById("resultsScreen").hidden = true;
   document.getElementById("answerReviewSection").hidden = true;
   document.getElementById("challengeScreen").hidden = false;
