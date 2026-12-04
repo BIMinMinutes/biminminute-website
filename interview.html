@@ -617,15 +617,36 @@ footer {
   padding: 24px;
   margin-bottom: 20px;
 }
-  .result-brand {
+  .result-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.result-logo {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.result-brand-name {
+  color: var(--text);
+  font-size: 23px;
+  margin: 0 0 4px;
+}
+
+.result-tagline {
   color: var(--teal);
   font-size: 13px;
-  font-weight: 600;
   letter-spacing: 1px;
-  text-align: center;
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+.result-divider {
+  height: 1px;
+  background: var(--border);
+  margin-top: 20px;
 }
 
 .result-score h1 {
@@ -668,15 +689,32 @@ footer {
 #resultsScreen button {
   display: block;
   width: 100%;
-  padding: 15px;
+  padding: 15px 8px;
   margin-top: 12px;
   border: none;
   border-radius: 10px;
   background: var(--teal);
   color: #071521;
-  font-size: 16px;
+  font-size: clamp(11px, 3.2vw, 16px);
   font-weight: 700;
   cursor: pointer;
+}
+
+.result-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.result-actions button {
+  min-width: 0;
+  margin-top: 0;
+  padding: 14px 5px;
+  white-space: nowrap;
+}
+
+#resultsScreen #backToInterviewBtn {
+  grid-column: 1 / -1;
 }
 
 #resultsScreen #backToInterviewBtn {
@@ -708,6 +746,27 @@ footer {
     font-size: 36px;
   }
 
+  .result-logo {
+  width: 64px;
+  height: 64px;
+}
+
+.result-brand-name {
+  font-size: 21px;
+}
+
+.result-tagline {
+  font-size: 12px;
+}
+
+.result-actions {
+  gap: 8px;
+}
+
+.result-actions button {
+  font-size: 11px;
+  padding: 13px 3px;
+}
   .result-stats {
     gap: 6px;
   }
@@ -914,7 +973,16 @@ footer {
 <section id="resultsScreen" class="challenge-screen" hidden>
 
   <div class="challenge-question-card">
-
+<div class="result-header">
+  <img
+    src="1772914820819_Original.jpeg"
+    alt="BIM in Minutes Logo"
+    class="result-logo"
+  >
+  <h2 class="result-brand-name">BIM in Minutes</h2>
+  <p class="result-tagline">Learn. Explore. Evolve.</p>
+  <div class="result-divider"></div>
+</div>
     <p class="question-label">CHALLENGE COMPLETED</p>
 
     <h2>Well Done, <span id="resultParticipantName"></span>!</h2>
@@ -941,7 +1009,7 @@ footer {
         <h3 id="timeTaken">00:00</h3>
         <p>Time Taken</p>
       </div>
-      <p class="result-brand">BIM in Minutes · Learn. Explore. Evolve.</p>
+      
     </div>
 
     <div class="result-actions">
@@ -970,7 +1038,7 @@ footer {
 function showLevels(subject) {
   document.getElementById("selectedSubject").textContent = subject;
   document.getElementById("levelPanel").classList.add("active");
-  alert("Difficulty panel activated");
+  
   document.getElementById("levelNotice").classList.remove("active");
   document.getElementById("specialNotice").classList.remove("active");
 
