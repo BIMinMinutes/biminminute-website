@@ -739,6 +739,8 @@ updateStatistics();
 } 
 
   
+
+// FIND AN IMMEDIATE WINNING MOVE
 function findWinningMove(player) {
   for (let col = 0; col < COLS; col++) {
     if (boardState[0][col] !== null) continue;
@@ -746,13 +748,10 @@ function findWinningMove(player) {
     for (let row = ROWS - 1; row >= 0; row--) {
       if (boardState[row][col] === null) {
         boardState[row][col] = player;
-
         const wins = checkWinner(player);
-
         boardState[row][col] = null;
 
         if (wins) return col;
-
         break;
       }
     }
@@ -761,7 +760,148 @@ function findWinningMove(player) {
   return null;
 }
 
-  
+// FIND THE LOWEST EMPTY ROW IN A COLUMN
+function getAvailableRow(col) {
+  for (let row = ROWS - 1; row >= 0; row--) {
+    if (boardState[row][col] === null) return row;
+  }
+
+  return -1;
+}
+
+// EVALUATE A GROUP OF FOUR POSITIONS
+function evaluateWindow(window, player) {
+  const opponent = player === "yellow" ? "red" : "yellow";
+
+  const playerCount = window.filter(cell => cell === player).length;
+  const opponentCount = window.filter(cell => cell === opponent).length;
+  const emptyCount = window.filter(cell => cell === null).length;
+
+  if (playerCount > 0 && opponentCount > 0) return 0;
+
+  if (playerCount === 4) return 100000;
+  if (playerCount === 3 && emptyCount === 1) return 120;
+  if (playerCount === 2 && emptyCount === 2) return 15;
+  if (playerCount === 1 && emptyCount === 3) return 2;
+
+  if (opponentCount === 3 && emptyCount === 1) return -140;
+  if (opponentCount === 2 && emptyCount === 2) return -18;
+  if (opponentCount === 1 && emptyCount === 3) return -2;
+
+  return 0;
+}
+
+// EVALUATE THE COMPLETE BOARD POSITION
+function evaluateBoard(player) {
+  let score = 0;
+
+  // Prefer the centre column
+  for (let row = 0; row < ROWS; row++) {
+    if (boardState[row][3] === player) score += 6;
+  }
+
+  // Horizontal groups
+  for (let row = 0; row < ROWS; row++) {
+    for (let col = 0; col < COLS - 3; col++) {
+      const window = [
+        boardState[row][col],
+        boardState[row][col + 1],
+        boardState[row][col + 2],
+        boardState[row][col + 3]
+      ];
+
+      score += evaluateWindow(window, player);
+    }
+  }
+
+  // Vertical groups
+  for (let row = 0; row < ROWS - 3; row++) {
+    for (let col = 0; col < COLS; col++) {
+      const window = [
+        boardState[row][col],
+        boardState[row + 1][col],
+        boardState[row + 2][col],
+        boardState[row + 3][col]
+      ];
+
+      score += evaluateWindow(window, player);
+    }
+  }
+
+  // Diagonal groups (down-right)
+  for (let row = 0; row < ROWS - 3; row++) {
+    for (let col = 0; col < COLS - 3; col++) {
+      const window = [
+        boardState[row][col],
+        boardState[row + 1][col + 1],
+        boardState[row + 2][col + 2],
+        boardState[row + 3][col + 3]
+      ];
+
+      score += evaluateWindow(window, player);
+    }
+  }
+
+  // Diagonal groups (up-right)
+  for (let row = 3; row < ROWS; row++) {
+    for (let col = 0; col < COLS - 3; col++) {
+      const window = [
+        boardState[row][col],
+        boardState[row - 1][col + 1],
+        boardState[row - 2][col + 2],
+        boardState[row - 3][col + 3]
+      ];
+
+      score += evaluateWindow(window, player);
+    }
+  }
+
+  return score;
+}
+
+// CHOOSE A STRATEGIC MEDIUM MOVE
+function chooseMediumMove(availableColumns) {
+  let bestScore = -Infinity;
+  let bestColumns = [];
+
+  for (const col of availableColumns) {
+    const row = getAvailableRow(col);
+    if (row === -1) continue;
+
+    // Temporarily place the computer's disc
+    boardState[row][col] = "yellow";
+
+    let score = evaluateBoard("yellow");
+
+    // Avoid moves that allow an immediate opponent win
+    if (findWinningMove("red") !== null) {
+      score -= 5000;
+    }
+
+    // Restore the board
+    boardState[row][col] = null;
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestColumns = [col];
+    } else if (score === bestScore) {
+      bestColumns.push(col);
+    }
+  }
+
+  if (bestColumns.length === 0) {
+    return availableColumns[
+      Math.floor(Math.random() * availableColumns.length)
+    ];
+  }
+
+  // Random choice between equally rated moves
+  return bestColumns[
+    Math.floor(Math.random() * bestColumns.length)
+  ];
+}
+
+// COMPUTER MOVE
 function computerMove() {
   if (!gameActive || gameMode !== "single" || currentPlayer !== "yellow") {
     return;
@@ -782,12 +922,11 @@ function computerMove() {
   if (selectedDifficulty === "easy") {
     const winningMove = findWinningMove("yellow");
 
-    if (winningMove !== null) {
-      chosenColumn = winningMove;
-    } else {
-      const randomIndex = Math.floor(Math.random() * availableColumns.length);
-      chosenColumn = availableColumns[randomIndex];
-    }
+    chosenColumn = winningMove !== null
+      ? winningMove
+      : availableColumns[
+          Math.floor(Math.random() * availableColumns.length)
+        ];
 
   } else if (selectedDifficulty === "medium") {
     const winningMove = findWinningMove("yellow");
@@ -798,17 +937,18 @@ function computerMove() {
     } else if (blockingMove !== null) {
       chosenColumn = blockingMove;
     } else {
-      const randomIndex = Math.floor(Math.random() * availableColumns.length);
-      chosenColumn = availableColumns[randomIndex];
+      chosenColumn = chooseMediumMove(availableColumns);
     }
 
   } else {
-    const randomIndex = Math.floor(Math.random() * availableColumns.length);
-    chosenColumn = availableColumns[randomIndex];
+    chosenColumn = availableColumns[
+      Math.floor(Math.random() * availableColumns.length)
+    ];
   }
 
   dropPiece(chosenColumn);
 }
+
 
 function startNewGame() {
   boardState = Array.from(
