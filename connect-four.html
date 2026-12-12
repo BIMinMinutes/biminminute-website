@@ -741,6 +741,8 @@ updateStatistics();
   
 
 // FIND AN IMMEDIATE WINNING MOVE
+
+// FIND AN IMMEDIATE WINNING MOVE
 function findWinningMove(player) {
   for (let col = 0; col < COLS; col++) {
     if (boardState[0][col] !== null) continue;
@@ -760,19 +762,17 @@ function findWinningMove(player) {
   return null;
 }
 
-// FIND THE LOWEST EMPTY ROW IN A COLUMN
+// FIND THE LOWEST EMPTY ROW
 function getAvailableRow(col) {
   for (let row = ROWS - 1; row >= 0; row--) {
     if (boardState[row][col] === null) return row;
   }
-
   return -1;
 }
 
-// EVALUATE A GROUP OF FOUR POSITIONS
+// EVALUATE A GROUP OF FOUR
 function evaluateWindow(window, player) {
   const opponent = player === "yellow" ? "red" : "yellow";
-
   const playerCount = window.filter(cell => cell === player).length;
   const opponentCount = window.filter(cell => cell === opponent).length;
   const emptyCount = window.filter(cell => cell === null).length;
@@ -791,16 +791,16 @@ function evaluateWindow(window, player) {
   return 0;
 }
 
-// EVALUATE THE COMPLETE BOARD POSITION
+// EVALUATE THE COMPLETE BOARD
 function evaluateBoard(player) {
   let score = 0;
 
-  // Prefer the centre column
+  // Centre preference
   for (let row = 0; row < ROWS; row++) {
     if (boardState[row][3] === player) score += 6;
   }
 
-  // Horizontal groups
+  // Horizontal
   for (let row = 0; row < ROWS; row++) {
     for (let col = 0; col < COLS - 3; col++) {
       const window = [
@@ -809,12 +809,11 @@ function evaluateBoard(player) {
         boardState[row][col + 2],
         boardState[row][col + 3]
       ];
-
       score += evaluateWindow(window, player);
     }
   }
 
-  // Vertical groups
+  // Vertical
   for (let row = 0; row < ROWS - 3; row++) {
     for (let col = 0; col < COLS; col++) {
       const window = [
@@ -823,12 +822,11 @@ function evaluateBoard(player) {
         boardState[row + 2][col],
         boardState[row + 3][col]
       ];
-
       score += evaluateWindow(window, player);
     }
   }
 
-  // Diagonal groups (down-right)
+  // Diagonal down-right
   for (let row = 0; row < ROWS - 3; row++) {
     for (let col = 0; col < COLS - 3; col++) {
       const window = [
@@ -837,12 +835,11 @@ function evaluateBoard(player) {
         boardState[row + 2][col + 2],
         boardState[row + 3][col + 3]
       ];
-
       score += evaluateWindow(window, player);
     }
   }
 
-  // Diagonal groups (up-right)
+  // Diagonal up-right
   for (let row = 3; row < ROWS; row++) {
     for (let col = 0; col < COLS - 3; col++) {
       const window = [
@@ -851,7 +848,6 @@ function evaluateBoard(player) {
         boardState[row - 2][col + 2],
         boardState[row - 3][col + 3]
       ];
-
       score += evaluateWindow(window, player);
     }
   }
@@ -859,7 +855,7 @@ function evaluateBoard(player) {
   return score;
 }
 
-// CHOOSE A STRATEGIC MEDIUM MOVE
+// MEDIUM AI POSITIONAL STRATEGY
 function chooseMediumMove(availableColumns) {
   let bestScore = -Infinity;
   let bestColumns = [];
@@ -868,17 +864,13 @@ function chooseMediumMove(availableColumns) {
     const row = getAvailableRow(col);
     if (row === -1) continue;
 
-    // Temporarily place the computer's disc
     boardState[row][col] = "yellow";
-
     let score = evaluateBoard("yellow");
 
-    // Avoid moves that allow an immediate opponent win
     if (findWinningMove("red") !== null) {
       score -= 5000;
     }
 
-    // Restore the board
     boardState[row][col] = null;
 
     if (score > bestScore) {
@@ -889,16 +881,118 @@ function chooseMediumMove(availableColumns) {
     }
   }
 
-  if (bestColumns.length === 0) {
-    return availableColumns[
-      Math.floor(Math.random() * availableColumns.length)
-    ];
+  return bestColumns.length
+    ? bestColumns[Math.floor(Math.random() * bestColumns.length)]
+    : availableColumns[Math.floor(Math.random() * availableColumns.length)];
+}
+
+// ORDER MOVES FROM CENTRE OUTWARDS
+function getOrderedColumns() {
+  const order = [3, 2, 4, 1, 5, 0, 6];
+
+  return order.filter(col => boardState[0][col] === null);
+}
+
+// MINIMAX WITH ALPHA-BETA PRUNING
+function minimax(depth, alpha, beta, maximizingPlayer, lastPlayer) {
+  if (checkWinner(lastPlayer)) {
+    return lastPlayer === "yellow"
+      ? 100000 + depth
+      : -100000 - depth;
   }
 
-  // Random choice between equally rated moves
-  return bestColumns[
-    Math.floor(Math.random() * bestColumns.length)
-  ];
+  const availableColumns = getOrderedColumns();
+
+  if (availableColumns.length === 0) return 0;
+
+  if (depth === 0) {
+    return evaluateBoard("yellow");
+  }
+
+  if (maximizingPlayer) {
+    let bestScore = -Infinity;
+
+    for (const col of availableColumns) {
+      const row = getAvailableRow(col);
+      boardState[row][col] = "yellow";
+
+      const score = minimax(
+        depth - 1,
+        alpha,
+        beta,
+        false,
+        "yellow"
+      );
+
+      boardState[row][col] = null;
+
+      bestScore = Math.max(bestScore, score);
+      alpha = Math.max(alpha, bestScore);
+
+      if (beta <= alpha) break;
+    }
+
+    return bestScore;
+
+  } else {
+    let bestScore = Infinity;
+
+    for (const col of availableColumns) {
+      const row = getAvailableRow(col);
+      boardState[row][col] = "red";
+
+      const score = minimax(
+        depth - 1,
+        alpha,
+        beta,
+        true,
+        "red"
+      );
+
+      boardState[row][col] = null;
+
+      bestScore = Math.min(bestScore, score);
+      beta = Math.min(beta, bestScore);
+
+      if (beta <= alpha) break;
+    }
+
+    return bestScore;
+  }
+}
+
+// SELECT THE HARDEST COMPUTER MOVE
+function chooseHardMove(availableColumns) {
+  let bestScore = -Infinity;
+  let bestColumns = [];
+
+  const searchDepth = 5;
+
+  for (const col of getOrderedColumns()) {
+    const row = getAvailableRow(col);
+    boardState[row][col] = "yellow";
+
+    const score = minimax(
+      searchDepth - 1,
+      -Infinity,
+      Infinity,
+      false,
+      "yellow"
+    );
+
+    boardState[row][col] = null;
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestColumns = [col];
+    } else if (score === bestScore) {
+      bestColumns.push(col);
+    }
+  }
+
+  return bestColumns.length
+    ? bestColumns[Math.floor(Math.random() * bestColumns.length)]
+    : availableColumns[Math.floor(Math.random() * availableColumns.length)];
 }
 
 // COMPUTER MOVE
@@ -907,14 +1001,7 @@ function computerMove() {
     return;
   }
 
-  const availableColumns = [];
-
-  for (let col = 0; col < COLS; col++) {
-    if (boardState[0][col] === null) {
-      availableColumns.push(col);
-    }
-  }
-
+  const availableColumns = getOrderedColumns();
   if (availableColumns.length === 0) return;
 
   let chosenColumn;
@@ -924,9 +1011,7 @@ function computerMove() {
 
     chosenColumn = winningMove !== null
       ? winningMove
-      : availableColumns[
-          Math.floor(Math.random() * availableColumns.length)
-        ];
+      : availableColumns[Math.floor(Math.random() * availableColumns.length)];
 
   } else if (selectedDifficulty === "medium") {
     const winningMove = findWinningMove("yellow");
@@ -941,13 +1026,16 @@ function computerMove() {
     }
 
   } else {
-    chosenColumn = availableColumns[
-      Math.floor(Math.random() * availableColumns.length)
-    ];
+    const winningMove = findWinningMove("yellow");
+
+    chosenColumn = winningMove !== null
+      ? winningMove
+      : chooseHardMove(availableColumns);
   }
 
   dropPiece(chosenColumn);
 }
+
 
 
 function startNewGame() {
