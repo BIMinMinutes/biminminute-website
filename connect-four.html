@@ -338,15 +338,17 @@ footer {
     <h2>Choose Game Mode</h2>
 
     <div class="mode-grid">
-      <div class="mode-card">
-        <strong>🤖 Single Player</strong>
-        <span>Challenge the computer.</span>
-      </div>
+      
+<div class="mode-card" onclick="selectGameMode('single')">
+  <strong>🤖 Single Player</strong>
+  <span>Challenge the computer.</span>
+</div>
 
-      <div class="mode-card">
-        <strong>👥 Two Players</strong>
-        <span>Play with another person.</span>
-      </div>
+<div class="mode-card" onclick="selectGameMode('two-player')">
+  <strong>👥 Two Players</strong>
+  <span>Play with another person.</span>
+</div>
+
     </div>
   </section>
 
@@ -354,17 +356,17 @@ footer {
     <h2>Choose Difficulty</h2>
 
     <div class="difficulty-options">
-      <div class="difficulty-card">
+      <div class="difficulty-card" onclick="selectDifficulty('easy')">
         <strong>Easy</strong>
         <span>Start with the basics</span>
       </div>
 
-      <div class="difficulty-card">
+      <div class="difficulty-card" onclick="selectDifficulty('medium')">
         <strong>Medium</strong>
         <span>Balanced gameplay</span>
       </div>
 
-      <div class="difficulty-card">
+      <div class="difficulty-card" onclick="selectDifficulty('hard')">
         <strong>Hard</strong>
         <span>Strategic challenge</span>
       </div>
@@ -398,8 +400,8 @@ footer {
     <p class="game-message">Game setup will be activated in the next stage.</p>
 
     <div class="game-actions">
-      <button class="game-button primary" type="button">New Game</button>
-      <button class="game-button" type="button">Reset Game</button>
+      <button class="game-button primary" type="button" onclick="startNewGame()">New Game</button>
+      <button class="game-button" type="button" onclick="resetGame()">Reset Game</button>
     </div>
   </section>
 
@@ -581,6 +583,51 @@ boardElement.addEventListener("click", function(event) {
 
   dropPiece(col);
 });
+
+function selectGameMode(mode) {
+  gameMode = mode;
+
+  gameMessage.textContent =
+    mode === "single"
+      ? "Single Player selected. Choose your difficulty."
+      : "Two Players selected. Get ready to play!";
+}
+ function selectDifficulty(difficulty) {
+  selectedDifficulty = difficulty;
+
+  gameMessage.textContent =
+    difficulty.charAt(0).toUpperCase() +
+    difficulty.slice(1) +
+    " difficulty selected.";
+} 
+
+function startNewGame() {
+  boardState = Array.from(
+    { length: ROWS },
+    () => Array(COLS).fill(null)
+  );
+
+  currentPlayer = "red";
+  gameActive = true;
+
+  renderBoard();
+
+  gameMessage.textContent = "Player 1's turn";
+}
+
+function resetGame() {
+  boardState = Array.from(
+    { length: ROWS },
+    () => Array(COLS).fill(null)
+  );
+
+  currentPlayer = "red";
+  gameActive = false;
+
+  renderBoard();
+
+  gameMessage.textContent = "Game reset. Select New Game to play.";
+}
 
 </script>
   
