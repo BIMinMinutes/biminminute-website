@@ -405,26 +405,65 @@ footer {
     </div>
   </section>
 
-  <section class="game-panel">
-    <h2>Game Statistics</h2>
+  
+<section class="game-panel">
+  <h2>Game Statistics</h2>
 
+  <!-- SINGLE PLAYER STATISTICS -->
+  <div id="singlePlayerStats" hidden>
+    <h3>My Statistics</h3>
     <div class="stats-grid">
       <div class="stat">
-        <strong id="winsCount">0</strong>
+        <strong id="singleWinsCount">0</strong>
         <span>Wins</span>
       </div>
-
       <div class="stat">
-        <strong id="lossesCount">0</strong>
+        <strong id="singleLossesCount">0</strong>
         <span>Losses</span>
       </div>
-
       <div class="stat">
-        <strong id="drawsCount">0</strong>
+        <strong id="singleDrawsCount">0</strong>
         <span>Draws</span>
       </div>
     </div>
-  </section>
+  </div>
+
+  <!-- TWO PLAYER STATISTICS -->
+  <div id="twoPlayerStats">
+    <h3>Player 1</h3>
+    <div class="stats-grid">
+      <div class="stat">
+        <strong id="player1WinsCount">0</strong>
+        <span>Wins</span>
+      </div>
+      <div class="stat">
+        <strong id="player1LossesCount">0</strong>
+        <span>Losses</span>
+      </div>
+      <div class="stat">
+        <strong id="player1DrawsCount">0</strong>
+        <span>Draws</span>
+      </div>
+    </div>
+
+    <h3>Player 2</h3>
+    <div class="stats-grid">
+      <div class="stat">
+        <strong id="player2WinsCount">0</strong>
+        <span>Wins</span>
+      </div>
+      <div class="stat">
+        <strong id="player2LossesCount">0</strong>
+        <span>Losses</span>
+      </div>
+      <div class="stat">
+        <strong id="player2DrawsCount">0</strong>
+        <span>Draws</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 </main>
 
@@ -452,15 +491,95 @@ let gameMode = "two-player";
 let selectedDifficulty = "medium";
 let gameActive = false;
 
-// Game statistics
-let wins = 0;
-let losses = 0;
-let draws = 0;
 
-// Connect existing HTML elements
-const boardElement = document.querySelector(".board");
-const gameMessage = document.querySelector(".game-message");
+// GAME STATISTICS
 
+const statistics = {
+  single: {
+    wins: 0,
+    losses: 0,
+    draws: 0
+  },
+  twoPlayer: {
+    player1: {
+      wins: 0,
+      losses: 0,
+      draws: 0
+    },
+    player2: {
+      wins: 0,
+      losses: 0,
+      draws: 0
+    }
+  }
+};
+
+// CONNECT STATISTICS HTML ELEMENTS
+
+const singlePlayerStats = document.getElementById("singlePlayerStats");
+const twoPlayerStats = document.getElementById("twoPlayerStats");
+
+const statElements = {
+  singleWins: document.getElementById("singleWinsCount"),
+  singleLosses: document.getElementById("singleLossesCount"),
+  singleDraws: document.getElementById("singleDrawsCount"),
+
+  player1Wins: document.getElementById("player1WinsCount"),
+  player1Losses: document.getElementById("player1LossesCount"),
+  player1Draws: document.getElementById("player1DrawsCount"),
+
+  player2Wins: document.getElementById("player2WinsCount"),
+  player2Losses: document.getElementById("player2LossesCount"),
+  player2Draws: document.getElementById("player2DrawsCount")
+};
+
+// UPDATE STATISTICS DISPLAY
+
+function updateStatistics() {
+  singlePlayerStats.hidden = gameMode !== "single";
+  twoPlayerStats.hidden = gameMode === "single";
+
+  statElements.singleWins.textContent = statistics.single.wins;
+  statElements.singleLosses.textContent = statistics.single.losses;
+  statElements.singleDraws.textContent = statistics.single.draws;
+
+  statElements.player1Wins.textContent = statistics.twoPlayer.player1.wins;
+  statElements.player1Losses.textContent = statistics.twoPlayer.player1.losses;
+  statElements.player1Draws.textContent = statistics.twoPlayer.player1.draws;
+
+  statElements.player2Wins.textContent = statistics.twoPlayer.player2.wins;
+  statElements.player2Losses.textContent = statistics.twoPlayer.player2.losses;
+  statElements.player2Draws.textContent = statistics.twoPlayer.player2.draws;
+}
+
+// RECORD COMPLETED GAME RESULTS
+
+function recordGameResult(winner) {
+  if (gameMode === "single") {
+    if (winner === "red") {
+      statistics.single.wins++;
+    } else if (winner === "yellow") {
+      statistics.single.losses++;
+    } else {
+      statistics.single.draws++;
+    }
+  } else {
+    if (winner === "red") {
+      statistics.twoPlayer.player1.wins++;
+      statistics.twoPlayer.player2.losses++;
+    } else if (winner === "yellow") {
+      statistics.twoPlayer.player2.wins++;
+      statistics.twoPlayer.player1.losses++;
+    } else {
+      statistics.twoPlayer.player1.draws++;
+      statistics.twoPlayer.player2.draws++;
+    }
+  }
+
+  updateStatistics();
+}
+
+  
  // DISPLAY THE GAME BOARD
 
 function renderBoard() {
@@ -541,7 +660,8 @@ function dropPiece(col) {
 // Check if the current player has won
 if (checkWinner(currentPlayer)) {
   gameActive = false;
-
+recordGameResult(currentPlayer);
+  
   gameMessage.textContent =
     currentPlayer === "red"
       ? "Player 1 wins!"
@@ -553,7 +673,7 @@ if (checkWinner(currentPlayer)) {
 // Check for a draw
 if (boardState.every(row => row.every(cell => cell !== null))) {
   gameActive = false;
-  draws++;
+  recordGameResult(null);
   gameMessage.textContent = "It's a draw!";
   return;
 }
@@ -592,7 +712,7 @@ boardElement.addEventListener("click", function(event) {
 
 function selectGameMode(mode) {
   gameMode = mode;
-
+updateStatistics();
   document.getElementById("playerOneLabel").textContent = "Player 1";
 
   document.getElementById("playerTwoLabel").textContent =
