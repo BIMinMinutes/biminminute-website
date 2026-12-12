@@ -562,11 +562,17 @@ if (boardState.every(row => row.every(cell => cell !== null))) {
         currentPlayer === "red" ? "yellow" : "red";
 
       gameMessage.textContent =
-        currentPlayer === "red"
-          ? "Player 1's turn"
-          : "Player 2's turn";
+  currentPlayer === "red"
+    ? "Player 1's turn"
+    : gameMode === "single"
+      ? "Computer's turn"
+      : "Player 2's turn";
 
-      return;
+if (gameMode === "single" && currentPlayer === "yellow") {
+  setTimeout(computerMove, 500);
+}
+
+return;
     }
   }
 
@@ -601,6 +607,25 @@ function selectGameMode(mode) {
     " difficulty selected.";
 } 
 
+  function computerMove() {
+  if (!gameActive || gameMode !== "single" || currentPlayer !== "yellow") {
+    return;
+  }
+
+  const availableColumns = [];
+
+  for (let col = 0; col < COLS; col++) {
+    if (boardState[0][col] === null) {
+      availableColumns.push(col);
+    }
+  }
+
+  if (availableColumns.length === 0) return;
+
+  const randomIndex = Math.floor(Math.random() * availableColumns.length);
+
+  dropPiece(availableColumns[randomIndex]);
+}
 function startNewGame() {
   boardState = Array.from(
     { length: ROWS },
