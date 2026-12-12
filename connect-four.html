@@ -377,12 +377,12 @@ footer {
     <div class="game-info">
       <div class="player-info">
         <span class="player-piece"></span>
-        Player 1
+        <span id="playerOneLabel">Player 1</span>
       </div>
 
       <div class="player-info">
         <span class="player-piece yellow"></span>
-        Player 2
+        <span id="playerTwoLabel">Player 2</span>
       </div>
     </div>
 
@@ -592,6 +592,11 @@ boardElement.addEventListener("click", function(event) {
 
 function selectGameMode(mode) {
   gameMode = mode;
+
+  document.getElementById("playerOneLabel").textContent = "Player 1";
+
+  document.getElementById("playerTwoLabel").textContent =
+    mode === "single" ? "Computer" : "Player 2";
 
   gameMessage.textContent =
     mode === "single"
