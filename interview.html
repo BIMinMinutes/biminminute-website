@@ -830,7 +830,7 @@ footer {
     <div class="selection-panel" id="levelPanel">
       <div class="panel-title-row">
   <h3 id="selectedSubject">Select Difficulty</h3>
-  <span class="question-count">20 Questions</span>
+  <span class="question-count" id="questionCount">Loading questions...</span>
 </div>
       <p>Choose your challenge level.</p>
 
@@ -1037,6 +1037,8 @@ footer {
 <script>
 function showLevels(subject) {
   document.getElementById("selectedSubject").textContent = subject;
+  const totalQuestions = interviewQuestionBank.filter(q => q.subject === subject).length;
+document.getElementById("questionCount").textContent = totalQuestions + " Questions Available";
   document.getElementById("levelPanel").classList.add("active");
   
   document.getElementById("levelNotice").classList.remove("active");
