@@ -431,6 +431,158 @@ footer {
   <p>Learn. Explore. Evolve.</p>
   <p>© 2026 BIM in Minutes. All rights reserved.</p>
 </footer>
+<script>
 
+// CONNECT FOUR GAME SETTINGS
+
+const ROWS = 6;
+const COLS = 7;
+
+// Board state: 6 rows and 7 columns
+let boardState = Array.from(
+  { length: ROWS },
+  () => Array(COLS).fill(null)
+);
+
+// Current game settings
+let currentPlayer = "red";
+let gameMode = "two-player";
+let selectedDifficulty = "medium";
+let gameActive = false;
+
+// Game statistics
+let wins = 0;
+let losses = 0;
+let draws = 0;
+
+// Connect existing HTML elements
+const boardElement = document.querySelector(".board");
+const gameMessage = document.querySelector(".game-message");
+
+ // DISPLAY THE GAME BOARD
+
+function renderBoard() {
+  boardElement.innerHTML = "";
+
+  for (let row = 0; row < ROWS; row++) {
+    for (let col = 0; col < COLS; col++) {
+      const cell = document.createElement("div");
+
+      cell.className = "cell";
+
+      if (boardState[row][col]) {
+        cell.classList.add(boardState[row][col]);
+      }
+
+      cell.dataset.column = col;
+
+      boardElement.appendChild(cell);
+    }
+  }
+}
+
+// Draw the initial empty board
+renderBoard(); 
+
+  
+// CHECK WHETHER A PLAYER HAS CONNECTED FOUR
+
+function checkWinner(player) {
+  const directions = [
+    [0, 1],   // Horizontal
+    [1, 0],   // Vertical
+    [1, 1],   // Diagonal down
+    [1, -1]   // Diagonal up
+  ];
+
+  for (let row = 0; row < ROWS; row++) {
+    for (let col = 0; col < COLS; col++) {
+      if (boardState[row][col] !== player) continue;
+
+      for (const [dr, dc] of directions) {
+        let count = 1;
+
+        for (let step = 1; step < 4; step++) {
+          const r = row + dr * step;
+          const c = col + dc * step;
+
+          if (
+            r < 0 || r >= ROWS ||
+            c < 0 || c >= COLS ||
+            boardState[r][c] !== player
+          ) {
+            break;
+          }
+
+          count++;
+        }
+
+        if (count === 4) return true;
+      }
+    }
+  }
+
+  return false;
+}
+
+// DROP A PIECE INTO A COLUMN
+
+function dropPiece(col) {
+  if (!gameActive) return;
+
+  // Find the lowest empty position
+  for (let row = ROWS - 1; row >= 0; row--) {
+    if (boardState[row][col] === null) {
+      boardState[row][col] = currentPlayer;
+
+      renderBoard();
+// Check if the current player has won
+if (checkWinner(currentPlayer)) {
+  gameActive = false;
+
+  gameMessage.textContent =
+    currentPlayer === "red"
+      ? "Player 1 wins!"
+      : "Player 2 wins!";
+
+  return;
+}
+
+// Check for a draw
+if (boardState.every(row => row.every(cell => cell !== null))) {
+  gameActive = false;
+  draws++;
+  gameMessage.textContent = "It's a draw!";
+  return;
+}
+      // Switch player
+      currentPlayer =
+        currentPlayer === "red" ? "yellow" : "red";
+
+      gameMessage.textContent =
+        currentPlayer === "red"
+          ? "Player 1's turn"
+          : "Player 2's turn";
+
+      return;
+    }
+  }
+
+  gameMessage.textContent = "Column is full! Choose another column.";
+}
+
+// Detect taps on the board
+boardElement.addEventListener("click", function(event) {
+  const cell = event.target.closest(".cell");
+
+  if (!cell) return;
+
+  const col = Number(cell.dataset.column);
+
+  dropPiece(col);
+});
+
+</script>
+  
 </body>
 </html>
