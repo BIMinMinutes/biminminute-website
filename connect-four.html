@@ -492,7 +492,10 @@ let selectedDifficulty = "medium";
 let gameActive = false;
 
 
+
 // GAME STATISTICS
+
+const STORAGE_KEY = "bimConnectFourStatistics";
 
 const statistics = {
   single: {
@@ -514,6 +517,8 @@ const statistics = {
   }
 };
 
+let storageAvailable = true;
+
 // CONNECT STATISTICS HTML ELEMENTS
 
 const singlePlayerStats = document.getElementById("singlePlayerStats");
@@ -532,8 +537,98 @@ const statElements = {
   player2Losses: document.getElementById("player2LossesCount"),
   player2Draws: document.getElementById("player2DrawsCount")
 };
-  const boardElement = document.querySelector(".board");
+
+const boardElement = document.querySelector(".board");
 const gameMessage = document.querySelector(".game-message");
+
+// CREATE STORAGE AVAILABILITY NOTICE
+
+const statisticsPanel = singlePlayerStats.parentElement;
+const storageNotice = document.createElement("p");
+
+storageNotice.style.color = "#f0b45a";
+storageNotice.style.fontSize = "13px";
+storageNotice.style.display = "none";
+storageNotice.textContent =
+  "Statistics cannot be saved on this browser. They will remain available only during this session.";
+
+statisticsPanel.insertBefore(storageNotice, singlePlayerStats);
+
+// CHECK BROWSER STORAGE
+
+function checkStorageAvailability() {
+  try {
+    const testKey = "bimConnectFourStorageTest";
+
+    localStorage.setItem(testKey, "test");
+    localStorage.removeItem(testKey);
+
+    storageAvailable = true;
+  } catch (error) {
+    storageAvailable = false;
+  }
+
+  storageNotice.style.display = storageAvailable ? "none" : "block";
+}
+
+// LOAD SAVED STATISTICS
+
+function loadStatistics() {
+  checkStorageAvailability();
+
+  if (!storageAvailable) return;
+
+  try {
+    const savedData = localStorage.getItem(STORAGE_KEY);
+
+    if (!savedData) return;
+
+    const saved = JSON.parse(savedData);
+
+    const validCount = value =>
+      Number.isSafeInteger(value) && value >= 0 ? value : 0;
+
+    statistics.single.wins = validCount(saved.single?.wins);
+    statistics.single.losses = validCount(saved.single?.losses);
+    statistics.single.draws = validCount(saved.single?.draws);
+
+    statistics.twoPlayer.player1.wins =
+      validCount(saved.twoPlayer?.player1?.wins);
+
+    statistics.twoPlayer.player1.losses =
+      validCount(saved.twoPlayer?.player1?.losses);
+
+    statistics.twoPlayer.player1.draws =
+      validCount(saved.twoPlayer?.player1?.draws);
+
+    statistics.twoPlayer.player2.wins =
+      validCount(saved.twoPlayer?.player2?.wins);
+
+    statistics.twoPlayer.player2.losses =
+      validCount(saved.twoPlayer?.player2?.losses);
+
+    statistics.twoPlayer.player2.draws =
+      validCount(saved.twoPlayer?.player2?.draws);
+
+  } catch (error) {
+    storageNotice.style.display = "block";
+    storageNotice.textContent =
+      "Saved statistics could not be loaded. New results will be tracked for this session.";
+  }
+}
+
+// SAVE STATISTICS
+
+function saveStatistics() {
+  if (!storageAvailable) return;
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(statistics));
+  } catch (error) {
+    storageAvailable = false;
+    storageNotice.style.display = "block";
+  }
+}
 
 // UPDATE STATISTICS DISPLAY
 
@@ -578,8 +673,15 @@ function recordGameResult(winner) {
     }
   }
 
+  saveStatistics();
   updateStatistics();
 }
+
+// LOAD AND DISPLAY STATISTICS ON PAGE OPEN
+
+loadStatistics();
+updateStatistics();
+
 
   
  // DISPLAY THE GAME BOARD
