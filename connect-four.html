@@ -665,7 +665,11 @@ if (checkWinner(currentPlayer)) {
 recordGameResult(currentPlayer);
   
   gameMessage.textContent =
-    currentPlayer === "red"
+  gameMode === "single"
+    ? currentPlayer === "red"
+      ? "You win!"
+      : "Computer wins!"
+    : currentPlayer === "red"
       ? "Player 1 wins!"
       : "Player 2 wins!";
 
