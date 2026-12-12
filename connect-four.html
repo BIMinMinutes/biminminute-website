@@ -757,7 +757,8 @@ function findWinningMove(player) {
   return null;
 }
 
-  function computerMove() {
+  
+function computerMove() {
   if (!gameActive || gameMode !== "single" || currentPlayer !== "yellow") {
     return;
   }
@@ -783,6 +784,20 @@ function findWinningMove(player) {
       const randomIndex = Math.floor(Math.random() * availableColumns.length);
       chosenColumn = availableColumns[randomIndex];
     }
+
+  } else if (selectedDifficulty === "medium") {
+    const winningMove = findWinningMove("yellow");
+    const blockingMove = findWinningMove("red");
+
+    if (winningMove !== null) {
+      chosenColumn = winningMove;
+    } else if (blockingMove !== null) {
+      chosenColumn = blockingMove;
+    } else {
+      const randomIndex = Math.floor(Math.random() * availableColumns.length);
+      chosenColumn = availableColumns[randomIndex];
+    }
+
   } else {
     const randomIndex = Math.floor(Math.random() * availableColumns.length);
     chosenColumn = availableColumns[randomIndex];
@@ -790,6 +805,7 @@ function findWinningMove(player) {
 
   dropPiece(chosenColumn);
 }
+
 function startNewGame() {
   boardState = Array.from(
     { length: ROWS },
