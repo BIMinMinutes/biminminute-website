@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1120">
+<title>Connect Four | BIM in Minutes</title>
+
+<style>
+:root {
+  --bg:#0b1120;
+  --panel:#121d30;
+  --panel2:#18263b;
+  --text:#f3f7fc;
+  --muted:#a6b4c8;
+  --blue:#42a5ff;
+  --teal:#32d6c0;
+  --border:#26374e;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(11,17,32,.96);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav {
+  max-width:1100px;
+  margin:auto;
+  padding:10px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.header-back {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.logo img {
+  width:42px;
+  height:42px;
+  object-fit:contain;
+  border-radius:50%;
+}
+
+.container {
+  max-width:850px;
+  margin:auto;
+  padding:38px 20px 65px;
+}
+
+.hero {
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.tag {
+  color:var(--teal);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+h1 {
+  font-size:clamp(30px,5vw,43px);
+  margin:10px 0;
+}
+
+.hero p {
+  color:var(--muted);
+  max-width:600px;
+  margin:auto;
+}
+
+.game-panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:24px;
+  margin-bottom:22px;
+}
+
+.game-panel h2 {
+  font-size:21px;
+  margin-bottom:15px;
+}
+
+.mode-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+
+.mode-card {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:19px;
+  text-align:left;
+  color:var(--text);
+  font:inherit;
+}
+
+.mode-card strong {
+  display:block;
+  font-size:16px;
+  margin-bottom:5px;
+}
+
+.mode-card span {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.difficulty-options {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.difficulty-card {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:13px 8px;
+  text-align:center;
+}
+
+.difficulty-card strong {
+  display:block;
+  font-size:14px;
+}
+
+.difficulty-card span {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.game-info {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.player-info {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.player-piece {
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:#ef4444;
+}
+
+.player-piece.yellow {
+  background:#ffd43b;
+}
+
+.board-wrapper {
+  max-width:520px;
+  margin:0 auto;
+  padding:12px;
+  background:linear-gradient(145deg,#1685ef,#0750b8);
+  border:3px solid #398fff;
+  border-radius:17px;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.board {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:7px;
+}
+
+.cell {
+  aspect-ratio:1;
+  min-width:0;
+  border-radius:50%;
+  background:#07172d;
+  box-shadow:inset 0 3px 6px rgba(0,0,0,.7);
+}
+
+.cell.red {
+  background:radial-gradient(circle at 35% 30%,#ff7777,#ed1717 65%,#a90000);
+}
+
+.cell.yellow {
+  background:radial-gradient(circle at 35% 30%,#fff18a,#ffbd00 65%,#c98200);
+}
+
+.game-message {
+  text-align:center;
+  color:var(--teal);
+  font-weight:bold;
+  margin-top:20px;
+}
+
+.game-actions {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:20px;
+}
+
+.game-button {
+  padding:13px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:var(--text);
+  font-weight:bold;
+  font-size:14px;
+}
+
+.game-button.primary {
+  background:var(--teal);
+  color:#071521;
+  border-color:var(--teal);
+}
+
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.stat {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px 8px;
+  text-align:center;
+}
+
+.stat strong {
+  display:block;
+  color:var(--teal);
+  font-size:23px;
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:12px;
+}
+
+footer {
+  border-top:1px solid var(--border);
+  padding:24px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+@media(max-width:520px) {
+  .container {
+    padding:30px 16px 50px;
+  }
+
+  .game-panel {
+    padding:18px 14px;
+  }
+
+  .mode-grid {
+    grid-template-columns:1fr;
+  }
+
+  .board-wrapper {
+    padding:8px;
+  }
+
+  .board {
+    gap:4px;
+  }
+
+  .game-actions {
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="header-back" href="games.html">← Back to Games</a>
+
+    <a class="logo" href="index.html" aria-label="BIM in Minutes Home">
+      <img src="1772914820819_Original.jpeg" alt="BIM in Minutes Logo">
+    </a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <span class="tag">THINK · PLAN · CONNECT</span>
+    <h1>Connect Four</h1>
+    <p>
+      Plan your moves, outsmart your opponent and be the first
+      to connect four pieces in a row.
+    </p>
+  </section>
+
+  <section class="game-panel">
+    <h2>Choose Game Mode</h2>
+
+    <div class="mode-grid">
+      <div class="mode-card">
+        <strong>🤖 Single Player</strong>
+        <span>Challenge the computer.</span>
+      </div>
+
+      <div class="mode-card">
+        <strong>👥 Two Players</strong>
+        <span>Play with another person.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="game-panel">
+    <h2>Choose Difficulty</h2>
+
+    <div class="difficulty-options">
+      <div class="difficulty-card">
+        <strong>Easy</strong>
+        <span>Beginner friendly</span>
+      </div>
+
+      <div class="difficulty-card">
+        <strong>Medium</strong>
+        <span>Balanced challenge</span>
+      </div>
+
+      <div class="difficulty-card">
+        <strong>Hard</strong>
+        <span>Test your strategy</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="game-panel">
+    <div class="game-info">
+      <div class="player-info">
+        <span class="player-piece"></span>
+        Player 1
+      </div>
+
+      <div class="player-info">
+        <span class="player-piece yellow"></span>
+        Player 2
+      </div>
+    </div>
+
+    <div class="board-wrapper">
+      <div class="board">
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+      </div>
+    </div>
+
+    <p class="game-message">Game setup will be activated in the next stage.</p>
+
+    <div class="game-actions">
+      <button class="game-button primary" type="button">New Game</button>
+      <button class="game-button" type="button">Reset Game</button>
+    </div>
+  </section>
+
+  <section class="game-panel">
+    <h2>Game Statistics</h2>
+
+    <div class="stats-grid">
+      <div class="stat">
+        <strong>0</strong>
+        <span>Wins</span>
+      </div>
+
+      <div class="stat">
+        <strong>0</strong>
+        <span>Losses</span>
+      </div>
+
+      <div class="stat">
+        <strong>0</strong>
+        <span>Draws</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>BIM IN MINUTES</strong>
+  <p>Learn. Explore. Evolve.</p>
+  <p>© 2026 BIM in Minutes. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
