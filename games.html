@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1120">
+
+<title>Games &amp; Puzzles | BIM in Minutes</title>
+<meta name="description" content="Explore games and puzzles on BIM in Minutes.">
+
+<style>
+:root {
+  --bg:#0b1120;
+  --panel:#121d30;
+  --panel2:#18263b;
+  --text:#f3f7fc;
+  --muted:#a6b4c8;
+  --blue:#42a5ff;
+  --teal:#32d6c0;
+  --border:#26374e;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(11,17,32,.97);
+  border-bottom:1px solid var(--border);
+}
+
+.nav {
+  max-width:1100px;
+  margin:auto;
+  padding:10px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.header-back {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.header-back:hover {
+  color:var(--teal);
+}
+
+.logo img {
+  width:42px;
+  height:42px;
+  object-fit:contain;
+  border-radius:50%;
+  display:block;
+}
+
+.container {
+  max-width:1100px;
+  margin:auto;
+  padding:0 22px;
+}
+
+.page-heading {
+  text-align:center;
+  padding:60px 0 42px;
+}
+
+.eyebrow {
+  color:var(--teal);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+h1 {
+  font-size:clamp(32px,5vw,46px);
+  line-height:1.2;
+  margin:12px 0;
+}
+
+.page-heading p {
+  max-width:650px;
+  margin:auto;
+  color:var(--muted);
+  font-size:16px;
+}
+
+.games-section {
+  padding:10px 0 70px;
+}
+
+.section-heading {
+  margin-bottom:22px;
+}
+
+.section-heading h2 {
+  font-size:24px;
+  margin-bottom:5px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.games-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+
+.game-card {
+  display:flex;
+  flex-direction:column;
+  min-height:265px;
+  padding:24px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+}
+
+.game-card-featured {
+  background:linear-gradient(145deg,#14283d,#121d30);
+  border-color:#285064;
+}
+
+.game-icon {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:54px;
+  height:54px;
+  margin-bottom:18px;
+  border-radius:14px;
+  background:#153b43;
+  border:1px solid #245b67;
+  font-size:28px;
+}
+
+.game-card h3 {
+  font-size:19px;
+  margin-bottom:8px;
+}
+
+.game-card p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.game-details {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:18px;
+}
+
+.game-details span {
+  padding:6px 10px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:var(--panel2);
+  color:var(--muted);
+  font-size:12px;
+}
+
+.game-status {
+  margin-top:auto;
+  padding-top:22px;
+  color:var(--teal);
+  font-size:13px;
+  font-weight:bold;
+}
+
+footer {
+  padding:28px 20px;
+  border-top:1px solid var(--border);
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+footer strong {
+  color:var(--teal);
+}
+
+@media(max-width:760px) {
+  .games-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .page-heading {
+    padding:48px 0 30px;
+  }
+}
+
+@media(max-width:520px) {
+  .nav {
+    padding:10px 16px;
+  }
+
+  .container {
+    padding:0 16px;
+  }
+
+  .games-grid {
+    grid-template-columns:1fr;
+  }
+
+  .game-card {
+    min-height:235px;
+    padding:21px;
+  }
+
+  .page-heading {
+    padding:42px 0 28px;
+  }
+
+  .page-heading p {
+    font-size:14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="header-back" href="index.html">
+      ← Back to Home
+    </a>
+
+    <a class="logo" href="index.html" aria-label="BIM in Minutes Home">
+      <img src="1772914820819_Original.jpeg"
+           alt="BIM in Minutes Logo">
+    </a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="page-heading">
+    <div class="eyebrow">
+      PLAY · THINK · CHALLENGE YOURSELF
+    </div>
+
+    <h1>Games &amp; Puzzles</h1>
+
+    <p>
+      Take a break, explore something fun and give your mind
+      a challenge. Discover games that make thinking and
+      learning enjoyable.
+    </p>
+  </section>
+
+  <section class="games-section">
+
+    <div class="section-heading">
+      <h2>Explore Games</h2>
+      <p>Choose a game and get ready for a challenge.</p>
+    </div>
+
+    <div class="games-grid">
+
+      <article class="game-card game-card-featured">
+
+        <div class="game-icon" aria-hidden="true">
+          🔴
+        </div>
+
+        <h3>Connect Four</h3>
+
+        <p>
+          Drop your pieces, plan your moves and be the first
+          to connect four in a row. Challenge the computer
+          or play with another person on the same device.
+        </p>
+
+        <div class="game-details">
+          <span>Single Player</span>
+          <span>Two Players</span>
+          <span>3 Difficulty Levels</span>
+        </div>
+
+        <div class="game-status">
+          Game setup in progress
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <strong>BIM IN MINUTES</strong>
+  <p>Learn. Explore. Evolve.</p>
+  <p>© 2026 BIM in Minutes. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
