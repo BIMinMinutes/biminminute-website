@@ -150,6 +150,40 @@ h1 {
   text-align:center;
 }
 
+  
+/* CLEARLY SHOW SELECTED OPTIONS */
+
+.mode-card,
+.difficulty-card {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-card.selected,
+.difficulty-card.selected {
+  background: rgba(50, 214, 192, 0.13);
+  border: 2px solid var(--teal);
+  box-shadow: 0 0 0 2px rgba(50, 214, 192, 0.12);
+}
+
+.mode-card.selected::after,
+.difficulty-card.selected::after {
+  content: "✓ SELECTED";
+  display: block;
+  color: var(--teal);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  margin-top: 8px;
+}
+
+.mode-card:focus-visible,
+.difficulty-card:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
 .difficulty-card strong {
   display:block;
   font-size:14px;
@@ -339,12 +373,12 @@ footer {
 
     <div class="mode-grid">
       
-<div class="mode-card" onclick="selectGameMode('single')">
+<div class="mode-card" id="singleModeCard" onclick="selectGameMode('single')">
   <strong>🤖 Single Player</strong>
   <span>Challenge the computer.</span>
 </div>
 
-<div class="mode-card" onclick="selectGameMode('two-player')">
+<div class="mode-card" id="twoPlayerModeCard" onclick="selectGameMode('two-player')">
   <strong>👥 Two Players</strong>
   <span>Play with another person.</span>
 </div>
@@ -356,17 +390,17 @@ footer {
     <h2>Choose Difficulty</h2>
 
     <div class="difficulty-options">
-      <div class="difficulty-card" onclick="selectDifficulty('easy')">
+      <div class="difficulty-card" id="easyDifficultyCard" onclick="selectDifficulty('easy')">
         <strong>Easy</strong>
         <span>Start with the basics</span>
       </div>
 
-      <div class="difficulty-card" onclick="selectDifficulty('medium')">
+      <div class="difficulty-card" id="mediumDifficultyCard" onclick="selectDifficulty('medium')">
         <strong>Medium</strong>
         <span>Balanced gameplay</span>
       </div>
 
-      <div class="difficulty-card" onclick="selectDifficulty('hard')">
+      <div class="difficulty-card" id="hardDifficultyCard" onclick="selectDifficulty('hard')">
         <strong>Hard</strong>
         <span>Strategic challenge</span>
       </div>
@@ -487,7 +521,7 @@ let boardState = Array.from(
 
 // Current game settings
 let currentPlayer = "red";
-let gameMode = "two-player";
+let gameMode = "single";
 let selectedDifficulty = "medium";
 let gameActive = false;
 
@@ -818,9 +852,30 @@ boardElement.addEventListener("click", function(event) {
   dropPiece(col);
 });
 
+
+function updateSelectionHighlights() {
+  document.getElementById("singleModeCard")
+    .classList.toggle("selected", gameMode === "single");
+
+  document.getElementById("twoPlayerModeCard")
+    .classList.toggle("selected", gameMode === "two-player");
+
+  document.getElementById("easyDifficultyCard")
+    .classList.toggle("selected", selectedDifficulty === "easy");
+
+  document.getElementById("mediumDifficultyCard")
+    .classList.toggle("selected", selectedDifficulty === "medium");
+
+  document.getElementById("hardDifficultyCard")
+    .classList.toggle("selected", selectedDifficulty === "hard");
+}
+
 function selectGameMode(mode) {
   gameMode = mode;
-updateStatistics();
+
+  updateStatistics();
+  updateSelectionHighlights();
+
   document.getElementById("playerOneLabel").textContent = "Player 1";
 
   document.getElementById("playerTwoLabel").textContent =
@@ -831,14 +886,21 @@ updateStatistics();
       ? "Single Player selected. Choose your difficulty."
       : "Two Players selected. Get ready to play!";
 }
- function selectDifficulty(difficulty) {
+
+function selectDifficulty(difficulty) {
   selectedDifficulty = difficulty;
+
+  updateSelectionHighlights();
 
   gameMessage.textContent =
     difficulty.charAt(0).toUpperCase() +
     difficulty.slice(1) +
     " difficulty selected.";
-} 
+}
+
+// SHOW DEFAULT SELECTIONS ON PAGE LOAD
+updateSelectionHighlights();
+
 
   
 
