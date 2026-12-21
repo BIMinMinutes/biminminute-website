@@ -78,6 +78,14 @@ header {
   margin-bottom:22px;
 }
 .hero h1 span {color:var(--teal)}
+.hero-tagline {
+  color:var(--teal);
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:1px;
+  margin-top:-10px;
+  margin-bottom:22px;
+}
 .hero p {
   max-width:540px;
   color:var(--muted);
@@ -152,13 +160,60 @@ header {
   background:var(--teal);
   box-shadow:48px 0 var(--teal),96px 0 var(--teal);
 }
-.visual-label {
-  position:absolute;
-  bottom:20px;
-  left:20px;
+.hero-message {
+  position:relative;
+  z-index:1;
+  width:100%;
+  padding:35px;
+  text-align:left;
+}
+
+.hero-message-label {
   color:var(--teal);
   font-size:12px;
-  letter-spacing:2px;
+  font-weight:bold;
+  letter-spacing:3px;
+  margin-bottom:24px;
+}
+
+.hero-message-title {
+  font-size:clamp(36px,4vw,54px);
+  font-weight:800;
+  line-height:1.12;
+  letter-spacing:-1px;
+}
+
+.hero-message-title span {
+  color:var(--teal);
+}
+
+.hero-message-line {
+  width:65px;
+  height:3px;
+  background:var(--teal);
+  margin:25px 0;
+  border-radius:5px;
+}
+
+.hero-message p {
+  color:var(--muted);
+  font-size:15px;
+  margin:0 0 25px;
+}
+
+.hero-pill-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.hero-pill-row span {
+  padding:7px 12px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  color:var(--text);
+  font-size:10px;
+  letter-spacing:1px;
 }
 .section {
   max-width:1150px;
@@ -299,23 +354,39 @@ footer strong {color:var(--teal)}
   <div>
     <div class="tag">A PLACE TO PLAY, LEARN & DISCOVER</div>
 
-<h1>Explore More.<br><span>Learn Something New.</span></h1>
+<h1>BUILD. INSPIRE.<br><span>MASTER.</span></h1>
+<div class="hero-tagline">Learn. Explore. Evolve.</div>
 
 <p>
-  Play games, test your knowledge, discover interesting facts,
-  read insightful stories and explore useful tools.
-  Something new to explore, all in one place.
+  A world of learning, creativity and discovery.
+  Explore knowledge, challenge yourself, build new skills
+  and grow with every experience. Something meaningful
+  to discover, all in one place.
 </p>
 
 <a href="#learn" class="btn">Explore the Platform</a>
 <a href="#videos" class="btn-outline">Watch Videos</a>
   </div>
   <div class="visual">
-    <img
-        src="1772914820819_Original.jpeg"
-        alt="BIM in Minutes Logo"
-        style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border-radius:16px;"
-    >
+  <div class="hero-message">
+    <div class="hero-message-label">A WORLD OF LEARNING</div>
+
+    <div class="hero-message-title">
+      Knowledge<br>
+      Meets<br>
+      <span>Creativity.</span>
+    </div>
+
+    <div class="hero-message-line"></div>
+
+    <p>Explore ideas. Build skills. Discover possibilities.</p>
+
+    <div class="hero-pill-row">
+      <span>LEARN</span>
+      <span>EXPLORE</span>
+      <span>GROW</span>
+    </div>
+  </div>
 </div>
 </section>
 
@@ -482,47 +553,55 @@ footer strong {color:var(--teal)}
 
 <section class="section" id="about">
   <div class="about">
-    <h2>More Than Just BIM. A World of Learning.</h2>
+   <h2>More Than Just BIM. A World of Learning.</h2>
 
-    <p>
-      BIM in Minutes is a platform built around one simple idea:
-      making learning interesting, accessible and enjoyable for everyone.
-      From games and quizzes to useful tools, fascinating facts and
-      educational content, there is always something new to explore.
-    </p>
+<p>
+  BIM in Minutes is a learning and discovery platform built to make
+  knowledge accessible, learning engaging and growth enjoyable for everyone.
+  From technology and education to games, creativity and everyday knowledge,
+  there is always something new to explore.
+</p>
 
-    <h3>Our Journey</h3>
+<h3>Our Purpose</h3>
 
-    <p>
-      BIM in Minutes began with a passion for simplifying Building
-      Information Modelling and sharing practical knowledge through
-      easy-to-understand content.
-    </p>
+<p>
+  To make learning accessible, knowledge engaging and growth enjoyable
+  for everyone, regardless of their background or experience.
+</p>
 
-    <p>
-      What started as a BIM-focused learning initiative is growing
-      into something bigger — a platform where people can play,
-      learn, discover and explore different areas of knowledge.
-      Our journey is just beginning.
-    </p>
+<h3>Our Mission</h3>
 
-    <h3>Our Vision</h3>
+<p>
+  To deliver meaningful learning experiences through simplified knowledge,
+  interactive platforms, innovative tools and engaging content that empower
+  people to develop their skills and reach their potential.
+</p>
 
-    <p>
-      To create one place where curiosity leads to knowledge,
-      learning becomes enjoyable and everyone finds something
-      interesting every day.
-    </p>
+<h3>Our Vision</h3>
 
-    <p><strong>Learn. Play. Explore. Discover.</strong></p>
-  </div>
+<p>
+  To become a global learning and knowledge platform that brings technology,
+  education and entertainment together, inspiring people to learn, explore
+  and grow.
+</p>
+
+<h3>Our Belief</h3>
+
+<p>
+  Knowledge that empowers. Humanity that connects.
+</p>
+
+<p>
+  We believe in helping others, growing together and making a positive
+  difference through knowledge, hard work and meaningful contributions.
+</p>
 </section>
 
 </main>
 
 <footer>
   <strong>BIM IN MINUTES</strong>
-  <p>Learn. Explore. Build Better.</p>
+  <p>Learn. Explore. Evolve.</p>
   <p>© 2026 BIM in Minutes. All rights reserved.</p>
 </footer>
 </body>
